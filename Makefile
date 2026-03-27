@@ -105,3 +105,13 @@ coverage:
 coverage-check:
 	@echo 🧪 Checking test coverage...
 	@COVERAGE_THRESHOLD=$(COVERAGE_THRESHOLD) sh scripts/coverage/check.sh
+
+# Start local app stack for labs.
+.PHONY: run
+run:
+	@docker compose --env-file .env.local up -d --build
+
+# Stop local app stack for labs.
+.PHONY: stop
+stop:
+	@docker compose --env-file .env.local down -v
